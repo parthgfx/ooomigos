@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ooomigos · Group Trips</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Gochi+Hand&display=swap">
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+<!-- shared hand-drawn wobble -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
+</svg>
+
+<!-- endless tile strip -->
+<aside class="strip" aria-hidden="true"><div class="strip-track" id="strip"></div></aside>
+
+<div class="page">
+  <nav class="nav">
+    <a href="#top" class="nav-smile" aria-label="Back to top"><span id="navSmile"></span></a>
+    <a href="#about">about</a>
+    <a href="#trips">trips</a>
+    <a href="#connect">connect</a>
+  </nav>
+
+  <main id="top">
+
+    <!-- intro card -->
+    <section class="card intro drag" id="about">
+      <p>Hi! Thanks for stopping by.</p>
+      <p>We're Parth &amp; Aarti. For years we said we'd travel "after retirement". Then we did the maths on how many leave days that actually leaves you.</p>
+      <p>So now we take small groups of young professionals to places worth the leave: the famous ones, and the ones nobody goes to.</p>
+      <p>If your calendar needs a bit more chaos, keep scrolling. (Psst: you can drag the notes around.)</p>
+      <svg class="intro-art" viewBox="0 0 300 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <g filter="url(#wobble)">
+          <path d="M10 108c30-6 60 6 90 0s60-8 90 0 70 6 100 0"/>
+          <path d="M40 108c-2-20 4-38 0-56"/><path d="M40 52c-12-8-24-4-30 3M40 52c-6-12-2-22 6-26M40 52c10-8 22-5 28 3M40 52c4-11 14-14 22-10"/>
+          <circle cx="150" cy="40" r="20"/><circle cx="143" cy="34" r="3"/><circle cx="157" cy="45" r="4.5"/>
+          <path d="M200 30h22l-4 30h-14z"/><path d="M203 40h16M202 50h18"/><path d="M211 64c-2 2-2 5 0 6 2-1 2-4 0-6z"/>
+          <path d="M240 16h16l-3 22h-10z"/><path d="M248 41c-1.5 1.5-1.5 3 0 4 1.5-1 1.5-2.5 0-4z"/>
+          <path d="M90 26l4 3 4-3M104 20l3 2 3-2"/>
+          <path d="M250 88l3-6 3 6M258 82h-10"/><circle cx="252" cy="96" r="7"/>
+        </g>
+      </svg>
+    </section>
+
+    <!-- notepad hero -->
+    <section class="notepad">
+      <div class="rings" aria-hidden="true"></div>
+      <div class="sheet">
+        <p class="hand logo">Ooomigos<svg viewBox="0 0 120 14" class="squiggle" aria-hidden="true"><path d="M2 9c12-6 22 4 34 0s22-6 34 0 26 4 48-2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></p>
+        <p class="role">Curated group trips</p>
+        <h1>Travel shouldn't <span class="hand">wait</span> till sixty</h1>
+        <p class="meta">From India · 15 to 20 seats · first departure March 2027</p>
+        <svg class="hero-art" viewBox="0 0 360 210" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A drawing of a group waving from a longtail boat under a full moon">
+          <g filter="url(#wobble)">
+            <!-- moon + stars -->
+            <circle cx="300" cy="40" r="24"/><circle cx="292" cy="33" r="4"/><circle cx="308" cy="46" r="5.5"/><circle cx="296" cy="52" r="2"/>
+            <path d="M250 18l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/>
+            <path d="M200 40l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z"/>
+            <path d="M338 86l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z"/>
+            <!-- palm -->
+            <path d="M42 184c-3-30 6-58-2-92"/>
+            <path d="M40 92c-14-9-30-6-36 4M40 92c-8-14-3-27 8-32M40 92c14-9 30-5 36 6M40 92c5-14 19-18 28-13M40 92c-4 13-18 17-30 16"/>
+            <path d="M34 96c2 3 6 3 8 0"/>
+            <!-- birds -->
+            <path d="M150 34l5 4 5-4M172 24l4 3 4-3"/>
+            <!-- people -->
+            <circle cx="122" cy="112" r="8"/><path d="M122 120v22M122 126l-9-10M122 126l9 6"/>
+            <circle cx="156" cy="108" r="8"/><path d="M156 116v26M156 122l-8 8M156 122l9-13"/>
+            <path d="M149 103c2-7 12-7 14 0"/>
+            <circle cx="190" cy="112" r="8"/><path d="M190 120v22M190 126l-9 6M190 126l9 6"/>
+            <circle cx="224" cy="108" r="8"/><path d="M224 116v26M224 122l-10-12M224 122l10-12"/>
+            <circle cx="258" cy="113" r="8"/><path d="M258 121v21M258 127l-8 6M258 127l8 6"/><path d="M252 106h12"/>
+            <!-- canopy -->
+            <path d="M104 142v-44M276 142v-44M100 98c40-12 140-12 180 0"/>
+            <path d="M120 96l3 8 4-9 3 9 4-9 3 9 4-9 3 9 4-9 3 9 4-9 3 9 4-9 3 9 4-9 3 9 4-9 3 9 4-9 3 9 4-9 3 9 4-9 3 9 4-9 3 9 4-9 3 9 4-9 3 8" stroke-width="1.4"/>
+            <!-- boat -->
+            <path d="M72 142h240c-6 14-18 24-36 24H112c-22 0-34-10-40-24z"/>
+            <path d="M72 142c-4-8-2-18 6-24 4-3 10-2 10 3"/>
+            <path d="M112 152h150"/>
+            <rect x="298" y="128" width="16" height="12" rx="2"/><path d="M314 134l34-16"/>
+            <!-- water -->
+            <path d="M6 180c12-6 20 6 32 0s20 6 32 0 20 6 32 0 20 6 32 0 20 6 32 0 20 6 32 0 20 6 32 0 20 6 32 0 20 6 32 0 20 6 32 0"/>
+            <path d="M40 196c10-5 18 5 28 0s18 5 28 0M190 198c10-5 18 5 28 0s18 5 28 0 18 5 28 0"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- torn note -->
+    <div class="torn drag tilt-l"><p class="hand">travel now,<br>not at 60.</p></div>
+
+    <!-- how it works -->
+    <section class="howto">
+      <h2 class="hand sec-t">how it works</h2>
+      <div class="stickies">
+        <div class="sticky drag" style="--r:-3deg">
+          <span class="ic-wrap" data-icon="ticket"></span>
+          <b>1. Grab a seat</b>
+          <p>Every trip has a lobby. See who else is coming before you book.</p>
+        </div>
+        <div class="sticky drag yellow" style="--r:2deg">
+          <span class="ic-wrap" data-icon="compass"></span>
+          <b>2. Unlock the secret stops</b>
+          <p>Half the itinerary is hidden. Finish small quests to reveal it.</p>
+        </div>
+        <div class="sticky drag" style="--r:-1deg">
+          <span class="ic-wrap" data-icon="boat"></span>
+          <b>3. Go</b>
+          <p>On time, in a group of 15 to 20, with us from India and a licensed local guide.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- trips notebook -->
+    <section class="notepad trips" id="trips">
+      <div class="rings" aria-hidden="true"></div>
+      <div class="sheet lined">
+        <h2 class="hand sec-t">trips on the board</h2>
+        <ul class="triplist">
+          <li class="trip open">
+            <span class="ic-wrap" data-icon="moon"></span>
+            <div>
+              <a href="thailand.html" class="trip-n">Thailand by Moonlight</a>
+              <p>Full Moon Party on Koh Phangan, then quiet Andaman islands. 18 – 28 Mar 2027 · 11 nights.</p>
+            </div>
+            <span class="status">lobby open</span>
+          </li>
+          <li class="trip">
+            <span class="ic-wrap" data-icon="train"></span>
+            <div><span class="trip-n">Night trains for rail nerds</span><p>A themed trip built around sleeper trains and stations.</p></div>
+            <span class="status draft">sketching</span>
+          </li>
+          <li class="trip">
+            <span class="ic-wrap" data-icon="stamp"></span>
+            <div><span class="trip-n">The Soviet trail</span><p>Old Soviet architecture and history, without the paperwork of Russia.</p></div>
+            <span class="status draft">sketching</span>
+          </li>
+          <li class="trip">
+            <span class="ic-wrap" data-icon="flower"></span>
+            <div><span class="trip-n">All-girls getaway</span><p>Women-only group, women trip leaders, rooms shared only with the group.</p></div>
+            <span class="status draft">sketching</span>
+          </li>
+          <li class="trip">
+            <span class="ic-wrap" data-icon="lantern"></span>
+            <div><span class="trip-n">Bachelor &amp; bachelorette trips</span><p>Your group, our planning. Tell us the vibe and we'll build it.</p></div>
+            <span class="status draft">ask us</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="torn drag tilt-r"><p class="hand">18 seats.<br>one full moon.</p></div>
+
+    <!-- who -->
+    <section class="card who drag">
+      <span class="ic-wrap big" data-icon="pack"></span>
+      <div>
+        <h2 class="hand sec-t">is this you?</h2>
+        <ul>
+          <li>Somewhere between 21 and 45, with a job and limited leave</li>
+          <li>Can walk 15,000 steps a day, three days running</li>
+          <li>Allergic to 50-seater bus tours</li>
+          <li>Shows up on time (we keep score)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- story link -->
+    <a class="torn wide drag tilt-l story-link" href="story.html">
+      <p class="hand">still saving it for "after retirement"?</p>
+      <span>Read the story →</span>
+    </a>
+
+    <!-- connect -->
+    <section class="notepad connect" id="connect">
+      <div class="rings" aria-hidden="true"></div>
+      <div class="sheet">
+        <h2 class="hand sec-t">connect</h2>
+        <p>Tell us where you'd go if leave wasn't a problem. We'll write when a trip like that opens.</p>
+        <form id="wl" class="wl">
+          <label for="wlName">Name</label>
+          <input id="wlName" required autocomplete="given-name" placeholder="Riya">
+          <label for="wlEmail">Email</label>
+          <input id="wlEmail" type="email" required autocomplete="email" placeholder="you@work.com">
+          <label for="wlWhere">Dream trip</label>
+          <input id="wlWhere" placeholder="Night train across Vietnam">
+          <button type="submit">Pin it to the board</button>
+          <p class="hand ok" id="wlOk" hidden>Pinned! (Demo: nothing was sent.)</p>
+        </form>
+      </div>
+    </section>
+
+    <footer class="foot">Ooomigos · Parth &amp; Aarti · group trips from India · all drawings are our own</footer>
+  </main>
+</div>
+
+<script src="icons.js"></script>
+<script src="home.js"></script>
+</body>
+</html>

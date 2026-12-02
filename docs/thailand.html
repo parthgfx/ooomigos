@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ooomigos · Thailand by Moonlight</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="logo" href="index.html">ooomigos<span>.</span></a>
+    <button class="player" id="player" type="button" aria-label="Your traveller level">
+      <span class="lvl" id="lvlName">Tourist</span>
+      <span class="xpbar"><span id="xpFill"></span></span>
+      <span class="xp mono" id="xpNum">0 XP</span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO: the moon is the countdown -->
+  <section class="hero wrap">
+    <div class="hero-text">
+      <p class="eyebrow mono">Trip TH-0327 · Thailand · 11 nights</p>
+      <h1>Thailand,<br>by moonlight.</h1>
+      <p class="lede">The Full Moon Party on Koh Phangan, then across to Andaman islands most tour groups never reach. Five of the stops are hidden. You unlock them as you go.</p>
+      <dl class="facts mono">
+        <div><dt>Dates</dt><dd>18 – 28 Mar 2027</dd></div>
+        <div><dt>Group</dt><dd>18 max</dd></div>
+        <div><dt>Price</dt><dd>₹1,39,000*</dd></div>
+        <div><dt>Ages</dt><dd>21 – 45ish</dd></div>
+      </dl>
+      <p class="fine">*Example figure. Price, dates and what's included are never locked.</p>
+    </div>
+
+    <div class="moonbox">
+      <svg class="moon" id="bigMoon" viewBox="0 0 200 200" role="img" aria-label="Tonight's moon"></svg>
+      <p class="moon-cap mono"><span id="litNow">–</span> lit tonight</p>
+      <p class="moon-count"><b id="nightsLeft">–</b> nights to Haad Rin</p>
+    </div>
+  </section>
+
+  <!-- MOON STRIP: one moon per trip night -->
+  <section class="wrap strip-sec" aria-label="Moon on each night of the trip">
+    <div class="strip" id="strip"></div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section class="wrap quests" aria-label="Unlock progress">
+    <div class="quest" id="q-quiz">
+      <span class="qn mono">Quest 1</span>
+      <span class="qt">Take the 3-question quiz</span>
+      <span class="qr mono">+30 XP · unlocks 1 stop</span>
+    </div>
+    <div class="quest" id="q-seat">
+      <span class="qn mono">Quest 2</span>
+      <span class="qt">Claim a seat on the boat</span>
+      <span class="qr mono">+50 XP · unlocks 2 stops</span>
+    </div>
+    <div class="quest" id="q-deposit">
+      <span class="qn mono">Quest 3</span>
+      <span class="qt">Pay the deposit</span>
+      <span class="qr mono">+100 XP · unlocks the rest</span>
+    </div>
+  </section>
+
+  <!-- ITINERARY: the redacted route log -->
+  <section class="wrap sec" id="route">
+    <div class="sec-head">
+      <h2>Route log</h2>
+      <p class="mono secrets"><span id="secretsKnown">0</span> / <span id="secretsTotal">6</span> secrets known</p>
+    </div>
+    <ol class="log" id="log"></ol>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="wrap sec" id="quiz">
+    <div class="sec-head">
+      <h2>What kind of traveller are you?</h2>
+      <p class="mono secrets" id="quizStep">1 / 3</p>
+    </div>
+    <div class="quizcard" id="quizCard"></div>
+  </section>
+
+  <!-- LOBBY: longtail boat seat map -->
+  <section class="wrap sec" id="lobby">
+    <div class="sec-head">
+      <h2>The lobby</h2>
+      <p class="mono secrets"><span id="seatsTaken">–</span> / 18 aboard · closes in <span id="lobbyClose">–</span> days</p>
+    </div>
+    <div class="lobby">
+      <div class="boat" aria-label="Seat map shaped like a longtail boat">
+        <div class="bow"></div>
+        <div class="seats" id="seats"></div>
+        <div class="stern"><span class="mono">engine</span></div>
+      </div>
+      <div class="crew">
+        <div class="seat-panel" id="seatPanel">
+          <p class="mono dim">Tap a seat to see who's in it.</p>
+        </div>
+        <form class="claim" id="claimForm" hidden>
+          <p class="claim-t">Seat <b id="claimNo"></b> is free</p>
+          <label for="nm">Your name</label>
+          <input id="nm" name="nm" autocomplete="given-name" required maxlength="24" placeholder="Riya Sharma">
+          <label for="ct">City</label>
+          <input id="ct" name="ct" required maxlength="20" placeholder="Pune">
+          <label for="vb">Your vibe</label>
+          <select id="vb" name="vb">
+            <option>sunrise person</option><option>night owl</option><option>foodie</option>
+            <option>will swim anywhere</option><option>photo nerd</option><option>quiet one</option>
+          </select>
+          <button class="btn" type="submit">Claim this seat</button>
+        </form>
+        <div class="deposit" id="depositBox" hidden>
+          <p>Seat held for 48 hours. A ₹15,000 deposit locks it in and reveals every stop.</p>
+          <button class="btn coral" id="payBtn" type="button">Pay deposit <span class="mono">(demo: nothing is charged)</span></button>
+        </div>
+      </div>
+    </div>
+    <p class="fine">Travellers shown are sample data. Real lobbies only show people who opt in, and the all-girls and LGBTQ+ trips hide names until booking.</p>
+  </section>
+
+  <!-- HOUSE RULES as achievements -->
+  <section class="wrap sec" id="rules">
+    <div class="sec-head"><h2>House rules, scored</h2></div>
+    <div class="badges">
+      <div class="badge"><span class="b-ic mono">00:00</span><div><b>Zero Delay</b><p>On time at every meeting point. Earns first pick of rooms on your next trip.</p></div></div>
+      <div class="badge"><span class="b-ic mono">2×</span><div><b>Buddy System</b><p>Full Moon night runs in pairs. Check-ins at 01:30 and 04:00 at the same spot.</p></div></div>
+      <div class="badge"><span class="b-ic mono">zzz</span><div><b>Recovery Day</b><p>The day after the party has nothing on it, on purpose. You'll thank us.</p></div></div>
+      <div class="badge"><span class="b-ic mono">15k</span><div><b>Fit to Roam</b><p>Can you walk 15,000 steps three days running and swim 80 m? Then you're in.</p></div></div>
+    </div>
+  </section>
+
+  <!-- HOSTS -->
+  <section class="wrap sec hosts">
+    <div>
+      <p class="eyebrow mono">Your trip leaders</p>
+      <p class="host-names">Parth &amp; Arthi</p>
+      <p>We fly out with you from India and stay with the group the whole way.</p>
+    </div>
+    <div>
+      <p class="eyebrow mono">On the ground</p>
+      <p class="host-names">Licensed Thai guide</p>
+      <p>Every day in Thailand is run with our local partner and a licensed Thai guide.</p>
+    </div>
+  </section>
+
+  <!-- PASSPORT -->
+  <section class="wrap sec" id="passport">
+    <div class="sec-head">
+      <h2>Your passport</h2>
+      <button class="link mono" id="resetBtn" type="button">reset demo</button>
+    </div>
+    <div class="pass" id="pass"></div>
+  </section>
+
+  <footer class="wrap foot mono">
+    Prototype. Dates, price, seats and travellers are sample data. The party date comes from third-party listings and is set by the Haad Rin organisers, so confirm before booking.
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

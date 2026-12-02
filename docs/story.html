@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ooomigos · Someday</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap">
+<link rel="stylesheet" href="story.css">
+</head>
+<body class="locked">
+
+<!-- Background layers -->
+<canvas class="water" id="water" aria-hidden="true"></canvas>
+<canvas class="petals" id="petals" aria-hidden="true"></canvas>
+<div class="moonglow" id="moonglow" aria-hidden="true"></div>
+
+<!-- GATE: draw a full moon -->
+<div class="gate" id="gate">
+  <canvas class="trace" id="trace" aria-hidden="true"></canvas>
+  <p class="mono gate-k">Mon · 09:14 · 3 unread from your manager</p>
+  <h1 class="gate-h">You've been meaning to take<br>that trip for <em>years.</em></h1>
+  <div class="guide" aria-hidden="true">
+    <svg viewBox="0 0 220 220"><circle class="g-trk" cx="110" cy="110" r="100"/><circle class="g-arc" id="gArc" cx="110" cy="110" r="100"/></svg>
+    <span class="mono">draw a<br>full moon</span>
+  </div>
+  <button class="hold mini" id="clockOut" type="button" aria-label="Press and hold to enter">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="54"/><circle class="arc" cx="60" cy="60" r="54"/></svg>
+    <span class="mono">or<br>hold</span>
+  </button>
+</div>
+
+<!-- HUD -->
+<header class="hud">
+  <div class="xp mono" id="xp"><span class="spark">✦</span> <b id="xpN">0</b> XP</div>
+  <div class="segs" id="segs" aria-hidden="true"></div>
+  <div class="age mono" id="age">AGE 24</div>
+</header>
+
+<!-- STAGE -->
+<div class="stage" id="stage">
+  <div class="chips" id="chips" aria-hidden="true"></div>
+
+  <section class="scene" data-from="0" data-to=".12">
+    <p class="mono kicker">Age 24 · first salary</p>
+    <h2 class="big"><span class="cap">Y</span>ou <em>believed</em></h2>
+    <p class="sub">that you would travel after your retirement.</p>
+  </section>
+
+  <section class="scene" data-from=".12" data-to=".30">
+    <h2 class="big"><span class="cap">L</span>ater.</h2>
+    <ul class="cycle" id="cycle">
+      <li>after the promotion.</li>
+      <li>after the appraisal.</li>
+      <li>once the EMI is sorted.</li>
+      <li>once this project ships.</li>
+      <li>when things settle down.</li>
+    </ul>
+  </section>
+
+  <section class="scene" data-from=".30" data-to=".48">
+    <h2 class="big mid"><span class="cap">T</span>he job <em>needs</em> you.</h2>
+    <div class="year" id="year" aria-label="One year of days, with your leave days highlighted"></div>
+    <p class="mono ledger">Leave approved <b id="lvA">18</b> · Leave taken <b id="lvT">18</b> · Lapsed <b id="lvL">0</b></p>
+  </section>
+
+  <section class="scene" data-from=".48" data-to=".66">
+    <p class="mono kicker">Age 60 · farewell cake in the pantry</p>
+    <h2 class="big mid"><span class="cap">F</span>inally, <em>time.</em></h2>
+    <ul class="someday" id="someday">
+      <li><span class="wish">Swim through a sea cave in Thailand</span><span class="why">doctor says no more swimming</span></li>
+      <li><span class="wish">Dance under a full moon on a beach</span><span class="why">the crowd is all 25</span></li>
+      <li><span class="wish">Night train across Vietnam</span><span class="why">too many stairs at the stations</span></li>
+      <li><span class="wish">Northern lights with the college gang</span><span class="why">the group chat went quiet in 2041</span></li>
+      <li><span class="wish">Two weeks with no laptop</span><span class="why">you forgot how</span></li>
+    </ul>
+  </section>
+
+  <section class="scene" data-from=".66" data-to=".80" id="rewindScene">
+    <h2 class="big mid"><span class="cap">W</span>hat if you could go <em>back?</em></h2>
+    <button class="hold dark" id="rewind" type="button" aria-label="Press and hold to rewind">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="54"/><circle class="arc" cx="60" cy="60" r="54"/></svg>
+      <span class="mono">hold to<br>rewind</span>
+    </button>
+    <p class="mono hint" id="rewindHint">scrolling won't get you there. hold.</p>
+  </section>
+
+  <section class="scene" data-from=".80" data-to=".92">
+    <p class="mono kicker">Age: now</p>
+    <h2 class="big"><span class="cap">T</span>he present <em>was</em> the trip.</h2>
+    <p class="sub">Your knees work. Your friends are free in March. The moon is full on the 22nd.</p>
+  </section>
+
+  <section class="scene final" data-from=".92" data-to="1.01">
+    <div class="final-in">
+      <p class="mono kicker">ooomigos</p>
+      <h2 class="big mid"><span class="cap">G</span>o now. <em>While it's still now.</em></h2>
+      <p class="sub">Curated group trips for young professionals. 15 to 20 people, the famous places and the ones nobody goes to, planned around your leave.</p>
+      <a class="ticket" href="thailand.html">
+        <span class="t-l">
+          <span class="mono t-k">Next departure · TH-0327</span>
+          <span class="t-n">Thailand by Moonlight</span>
+          <span class="mono t-d">18 – 28 Mar 2027 · 11 nights · uses 7 days of leave</span>
+        </span>
+        <span class="t-r mono">see the<br>trip →</span>
+      </a>
+      <form class="wl" id="wl">
+        <label class="mono" for="em">Not this one? Hear about the next trip.</label>
+        <div class="wl-row">
+          <input id="em" type="email" required placeholder="you@work.com" autocomplete="email">
+          <button type="submit">Notify me</button>
+        </div>
+        <p class="mono wl-ok" id="wlOk" hidden>You're on the list. (Demo: nothing was sent.)</p>
+      </form>
+    </div>
+  </section>
+</div>
+
+<div class="runway" id="runway" aria-hidden="true"></div>
+
+<nav class="dock">
+  <span class="dot" aria-hidden="true">o</span>
+  <a class="dock-cta" href="thailand.html">Thailand · Mar 2027 · <span id="dockSeats">10/18</span> aboard</a>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:2rem">This story needs JavaScript. <a href="thailand.html">See the Thailand trip</a>.</p></noscript>
+
+<script src="story.js"></script>
+</body>
+</html>
